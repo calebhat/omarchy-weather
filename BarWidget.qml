@@ -124,14 +124,21 @@ BarWidget {
         font.weight: Font.DemiBold
       }
 
-      Text {
+      // The condition glyph renders through OpticalGlyph so its painted ink
+      // lands at a fixed icon size: the wttr PUA glyph designs vary from
+      // ~77% (moon, clouds) to ~117% (sun) of the em, so a plain Text at
+      // caption size drew some conditions at roughly half the visual size
+      // of the rest.
+      OpticalGlyph {
         Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+        Layout.preferredWidth: Style.font.icon + Style.space(2)
+        Layout.preferredHeight: Style.font.icon + Style.space(2)
         visible: text !== ""
-        textFormat: Text.PlainText
         text: panelLoader.item ? panelLoader.item.barConditionGlyph : ""
+        fontFamily: button.fontFamily
+        fontSize: Style.font.body
+        paintedSize: Style.font.icon
         color: button.foreground
-        font.family: button.fontFamily
-        font.pixelSize: Style.font.caption
       }
     }
   }
